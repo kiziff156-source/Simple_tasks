@@ -34,6 +34,38 @@ def add_one(num: list[int]) -> list[int]:
     return [1] + number
 
 
+def exist_double(n: list[int]) -> bool:
+    unique = set()
+    unique.add(n[0])
+    for i in range(1, len(n)):
+        if n[i] not in unique:
+            unique.add(n[i])
+        else:
+            return True
+    return False
+
+
+def delete_double(n: list[int]) -> int:
+    i = 1
+    while i < len(n):
+        if n[i] == n[i - 1]:
+            n.pop(i)
+            i = i - 1
+        i += 1
+    return len(n)
+
+
+def target_nums_index(n: list[int], target: int) -> list[int] | None:
+    index = []
+    for i in range(len(n)):
+        for j in range(i, len(n)):
+            if target - n[i] == n[j]:
+                index.append(i)
+                index.append(j)
+                return index
+    return None
+
+
 def zero_to_end(nums: list[int]) -> list[int]:
     for i, num in enumerate(nums):
         if nums[i] != 0:
@@ -384,28 +416,31 @@ def compare_arrays(nums1: list[str], nums2: list[str]) -> bool:
 
 
 def compare_arrays2(nums1: list[str], nums2: list[str]) -> bool:
-   if nums1==nums2=='':
+    if nums1 == nums2 == '':
         return True
-   if len(nums1) != len(nums2):
-       return False
-   result = (False for i in range(len(nums1)) if nums1[i] != nums2[i])
-   return result if result else True
+    if len(nums1) != len(nums2):
+        return False
+    result = (False for i in range(len(nums1)) if nums1[i] != nums2[i])
+    return result if result else True
+
 
 def compare_arrays3(nums1: list[str], nums2: list[str]) -> bool:
     return nums1 == nums2
 
-def minimum (nums: list[int]) ->int:
+
+def minimum(nums: list[int]) -> int:
     return min(nums)
 
-def minimum_2 (nums: list[int]) ->int|None:
+
+def minimum_2(nums: list[int]) -> int | None:
     if nums:
         length = len(nums)
         i = 0
         min = nums[0]
-        while i<length:
-            if nums[i] < min :
+        while i < length:
+            if nums[i] < min:
                 min = nums[i]
-            i+=1
+            i += 1
     else:
         return None
     return min

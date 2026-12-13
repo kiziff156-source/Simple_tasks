@@ -64,7 +64,14 @@ def target_nums_index(n: list[int], target: int) -> list[int] | None:
                 index.append(j)
                 return index
     return None
+def move_right(nums: list[int], k)-> list[int]:
+    pass
 
+def arrays_intersection(nums1: list[int], nums2: list[int]) -> list[int]:
+    pass
+
+def unique_num(nums: list[int]) -> list[int]:
+    pass
 
 def zero_to_end(nums: list[int]) -> list[int]:
     for i, num in enumerate(nums):
@@ -79,7 +86,7 @@ def zero_to_end(nums: list[int]) -> list[int]:
     return nums
 
 
-def sorted_nums(nums1: list[int], nums2: list[int]) -> list[int]:
+def union_list(nums1: list[int], nums2: list[int]) -> list[int]:
     sorted_nums = []
     j = 0
     i = 0
@@ -95,9 +102,8 @@ def sorted_nums(nums1: list[int], nums2: list[int]) -> list[int]:
     return sorted_nums
 
 
-def reverse_word(s: str) -> str:
-    words = s.split()
-    return " ".join(words[::-1])
+def reverse_word_chars(s: str) -> str:
+    return s[::-1]
 
 
 def words_count(s: str) -> int:
@@ -282,7 +288,7 @@ def unique_elements(s: str) -> bool:
     return len(unique) == len(s)
 
 
-def unique_elements(lst: list) -> bool:
+def unique_elements2(lst: list) -> bool:
     elements = set()
     for element in lst:
         if element not in elements:

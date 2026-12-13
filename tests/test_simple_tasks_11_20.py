@@ -1,6 +1,9 @@
+import pytest
+
+from src.simple_tasks.tasks_11_20 import words_count2, words_count
 
 
-   # 11
+# 11
 
 
 @pytest.mark.parametrize("s, quantity", [

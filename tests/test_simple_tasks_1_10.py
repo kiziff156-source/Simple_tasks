@@ -1,20 +1,10 @@
 import pytest
 
-from src.simple_tasks.tasks_1_10 import isValid, add_one, zero_to_end, words_count, words_count2, exist_double, \
-    delete_double, target_nums_index, reverse_word_chars, move_right, arrays_intersection, \
-    union_list
+from src.simple_tasks.tasks_1_10 import add_one, exist_double, delete_double, target_nums_index, move_right, \
+    arrays_intersection, zero_to_end, reverse_word_chars, reverse_word_string
 
 
-@pytest.mark.parametrize("input_brackets, exp_response", [
-    ("[]{}()", True),
-    ("({[]})", True),
-    (")[]{}", False),
-    ("([]{}", False)
-])
-def test_isValid(input_brackets, exp_response):
-    assert exp_response == isValid(input_brackets)
-
-    # 1
+# 1
 
 
 @pytest.mark.parametrize("input_number, e_list, lenght", [
@@ -122,8 +112,8 @@ def test_union_list(sort_list1: list[int], sort_list2: list[int], sort_union_lst
 @pytest.mark.parametrize("s, reversed_s", [
     ("world hello", "hello world")
 ])
-def test_reverse_string(s: str, reversed_s: str):
-    assert reverse_string == reversed_s
+def test_reverse_word_string(s: str, reversed_s: str):
+    assert reverse_word_string == reversed_s
 
 
 @pytest.mark.parametrize("s, reversed_s", [

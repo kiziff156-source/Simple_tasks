@@ -96,7 +96,7 @@ def union_list(nums1: list[int], nums2: list[int]) -> list[int]:
     return sorted_nums
 
 #10 Переворот строки
-def reverse_word_chars(s: str) -> str:
+def reverse_word_string(s: str) -> str:
     return s[::-1]
 
 

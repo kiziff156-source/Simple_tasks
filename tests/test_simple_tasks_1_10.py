@@ -1,7 +1,7 @@
 import pytest
 
 from src.simple_tasks.tasks_1_10 import add_one, exist_double, delete_double, target_nums_index, move_right, \
-    arrays_intersection, zero_to_end, reverse_word_chars, reverse_word_string
+    arrays_intersection, zero_to_end, reverse_word_string, unique_num
 
 
 # 1
@@ -14,7 +14,8 @@ from src.simple_tasks.tasks_1_10 import add_one, exist_double, delete_double, ta
 ])
 def test_add_one(input_number, e_list, lenght):
     assert add_one(input_number) == e_list
-    assert len(add_one(input_number)) == lenght
+    # если нужно поменять исходный список
+    assert input_number == e_list
 
     # 2
 
@@ -66,7 +67,7 @@ def test_move_right(nums: list[int], k: int, move_nums: list[int]):
 
 @pytest.mark.parametrize("nums1,nums2, inter_nums", [
     ([1, 2, 3], [2, 3, 4, 5], [2, 3]),
-    ([1, 2, 2, 1, 1], [2, 2, 1], [2, 1]),
+    ([1, 2, 2, 1, 1], [2, 2, 1], [1, 2]),
     ([1], [2, 2, 2], []),
 ])
 def test_arrays_intersection(nums1: list[int], nums2: list[int], inter_nums: list[int]):
@@ -75,13 +76,13 @@ def test_arrays_intersection(nums1: list[int], nums2: list[int], inter_nums: lis
     # 7
 
 
-@pytest.mark.parametrize("nums, unique_num", [
+@pytest.mark.parametrize("nums, expected", [
     ([4, 1, 2, 1, 2], 4),
     ([1, 2, 1, 2, 5], 5),
     ([1, 1, 2, 6, 1, 2, 3, 3, 3, 3, 3, 1, 3], 6)
 ])
-def test_unique_num(nums: list[int], unique_num: int):
-    assert unique_num(nums) == unique_num
+def test_unique_num(nums: list[int], expected: int):
+    assert unique_num(nums) == expected
 
     # 8
 
@@ -113,7 +114,7 @@ def test_union_list(sort_list1: list[int], sort_list2: list[int], sort_union_lst
     ("world hello", "hello world")
 ])
 def test_reverse_word_string(s: str, reversed_s: str):
-    assert reverse_word_string == reversed_s
+    assert reverse_word_string(s) == reversed_s
 
 
 @pytest.mark.parametrize("s, reversed_s", [
